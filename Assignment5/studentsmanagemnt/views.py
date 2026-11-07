@@ -13,16 +13,26 @@ def add_student(request):
         address = form.cleaned_data['address']
         date_of_birth = form.cleaned_data['date_of_birth']
         image = form.cleaned_data['image']
+        
         if not name.replace(' ','').isalpha():
-            form.add_error('name', 'Name should contain only letters No  No numbers or symbols. .')
-        if len(str(university_id)) != 9 or not str(university_id).startswith(('1','2')):
-            form.add_error('university_id', 'University ID should be 9 digits and start with 1 or 2.')
-        if len(str(national_id)) != 9 or not str(national_id).startswith(('9','8','4')):
-            form.add_error('national_id', 'National ID should be 9 digits and start with 9, 8, or 4.')
+            form.add_error('name', 'Name should contain only letters   No numbers or symbols. .')
+
+        if len(str(university_id)) != 9:
+            form.add_error('university_id', 'University ID should be 9 digits.')
+        elif not str(university_id).startswith(('1','2')):
+            form.add_error('university_id', 'University ID should start with 1 or 2.')
+
+        if len(str(national_id)) != 9:
+            form.add_error('national_id', 'National ID should be 9 digits.')
+        elif not str(national_id).startswith(('9','8','4')):
+            form.add_error('national_id', 'National ID should start with 9, 8, or 4.')
+
         if not mobile.isdigit() or not mobile.startswith(('059','056')):
             form.add_error('mobile', 'Mobile number should  start with 059 or 056.')
+
         if  not image.name.lower().endswith(('.jpg', '.png')):
             form.add_error('image', 'Image should be in JPG, or PNG format.')
+
         if not form.errors:
             form.save()
             return redirect('index')    

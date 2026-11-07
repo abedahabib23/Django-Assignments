@@ -27,8 +27,10 @@ def add_student(request):
         elif not str(national_id).startswith(('9','8','4')):
             form.add_error('national_id', 'National ID should start with 9, 8, or 4.')
 
-        if not mobile.isdigit() or not mobile.startswith(('059','056')):
-            form.add_error('mobile', 'Mobile number should  start with 059 or 056.')
+        if not mobile.isdigit():
+            form.add_error('mobile', 'Mobile number should contain only digits.')
+        elif not mobile.startswith(('059','056')):
+            form.add_error('mobile', 'Mobile number should start with 059 or 056.')
 
         if  not image.name.lower().endswith(('.jpg', '.png')):
             form.add_error('image', 'Image should be in JPG, or PNG format.')

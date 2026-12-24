@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from datetime import date
-
+from .models import Person
 # Create your views here.
 def index(request):
     data={
@@ -17,3 +17,6 @@ def index(request):
 
     }
     return render(request, 'pages/index.html',data)
+def home(request):
+ persons = Person.objects.all()
+ return render(request, 'pages/home.html',{'persons':persons})
